@@ -18,9 +18,9 @@ A solução separa a formatação, o armazenamento e o envio de e-mail em compon
 
 [Consultar o repositório SIGA-refatoracao-SOLID](https://github.com/giovanicamarotti/SIGA-refatoracao-SOLID)
 
-## Aula 4 — Modelagem UML
+## Atividade 3 — Diagrama UML
 
-O diagrama representa entidades do domínio, atributos e visibilidade, a generalização de `Pessoa` para `Aluno` e `Professor`, relações e multiplicidades entre turma, aluno e matrícula, além da interface `Desconto` e suas implementações. A atividade também prevê um diagrama de sequência para mostrar as chamadas envolvidas no cálculo da mensalidade.
+Por uma confusão minha, o diagrama UML acabou retratando a atividade 3. O material modela as entidades e relações do domínio, com atributos, visibilidade, herança, multiplicidades e interfaces, além de um diagrama de sequência para o cálculo da mensalidade.
 
 [Consultar o repositório Diagrama_UML](https://github.com/giovanicamarotti/Diagrama_UML)
 
@@ -42,7 +42,31 @@ A solução proposta usa Abstract Factory para produzir famílias compatíveis d
 
 ## Outras atividades do semestre
 
-Além das entregas acima, o conteúdo da disciplina incluiu atividades sobre persistência com DAO e CRUD (Aulas 7 e 8), integração com sistemas legados por Adapter e simplificação do fluxo de matrícula com Facade (Aula 10), composição de relatórios com Decorator e estrutura curricular com Composite (Aula 11), políticas de desconto com Strategy e comunicação de eventos com Observer (Aula 12), e emissão de documentos com Template Method e ciclo de vida de matrícula com State (Aula 13).
+As atividades abaixo também fizeram parte do conteúdo da disciplina, mas não foram entregues por compromissos de trabalho e de vida pessoal.
+
+### Aula 7 — Persistência com DAO
+
+A proposta era retirar os comandos SQL de `ServicoMatricula` e separar a regra de negócio do acesso à persistência. Para isso, seria criada a interface `AlunoDAO` com operações de cadastro, busca, listagem, atualização e remoção, além de uma implementação em memória baseada em `Map`. O serviço receberia o DAO pelo construtor, e o `Main` demonstraria a troca de implementação e o teste da regra de negócio sem depender de banco.
+
+### Aula 8 — CRUD e validações
+
+A atividade consolidava o cadastro, a consulta, a listagem, a alteração e a exclusão de alunos por meio do DAO e do serviço. Também previa tratar matrículas duplicadas e registros ausentes, validar nome, matrícula e média entre 0 e 10, proteger a coleção retornada pela listagem e apresentar mensagens adequadas na aplicação.
+
+### Aula 10 — Adapter e Facade
+
+O exercício tratava de dois acoplamentos: a conversão duplicada de dados de um serviço legado e a coordenação de muitas etapas de matrícula pela tela. O Adapter seria responsável por converter os dados externos em uma fonte comum de alunos; a Facade reuniria validação, busca, desconto, gravação, reserva de vaga e notificação em uma operação de matrícula mais simples para a interface.
+
+### Aula 11 — Decorator e Composite
+
+Decorator seria usado para combinar características opcionais de relatórios — como cabeçalho, numeração e marca-d’água — sem criar uma subclasse para cada combinação. Composite organizaria disciplinas e módulos em uma estrutura curricular hierárquica, permitindo apresentar disciplinas isoladas ou grades compostas por semestres e módulos através de um contrato comum.
+
+### Aula 12 — Strategy e Observer
+
+A atividade propunha centralizar as regras de desconto em políticas intercambiáveis para que matrícula e boleto calculassem o mesmo valor. Com Observer, a confirmação de matrícula notificaria ouvintes independentes, como coordenação, auditoria e estatísticas; a falha de uma notificação não deveria impedir as demais.
+
+### Aula 13 — Template Method e State
+
+Template Method definiria uma sequência comum para emitir documentos acadêmicos — validar, montar cabeçalho, corpo e rodapé, e registrar a emissão — deixando cada documento fornecer suas particularidades. State representaria as etapas do ciclo de vida da matrícula e suas transições, substituindo condicionais concentradas por comportamentos associados a cada estado.
 
 ## Aprendizados
 
